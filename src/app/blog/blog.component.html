@@ -1,0 +1,58 @@
+<section class="blog">
+  <h1 class="page-title">Blog</h1>
+
+  <article
+    class="card"
+    *ngFor="let post of posts; trackBy: trackById"
+    [class.card--destaque]="post.destaque"
+  >
+    <header class="card__header">
+      <h2 class="card__title">{{ post.titulo }}</h2>
+
+      <div class="meta">
+        <span class="badge">Autor: {{ post.autor }}</span>
+        <span class="badge">Publicado: {{ post.publicadoEm | date: 'dd/MM/yyyy' }}</span>
+        <span class="badge badge--likes" [title]="'Curtidas totais: ' + post.curtidas">
+          ❤️ {{ post.curtidas }}
+        </span>
+      </div>
+    </header>
+
+    <p class="card__content">
+      {{ post.conteudo }}
+    </p>
+
+    <!-- AÇÕES: 1 botão Curtir, 1 input, 1 botão Comentar -->
+    <div class="actions">
+      <button type="button" class="btn btn-like" (click)="curtir(post)">Curtir</button>
+
+      <input
+        class="input"
+        type="text"
+        placeholder="Escreva um comentário…"
+        [(ngModel)]="post.novoComentario"
+        [maxlength]="200"
+      />
+
+      <button
+        type="button"
+        class="btn"
+        (click)="comentar(post)"
+        [disabled]="!post.novoComentario || !post.novoComentario.trim()"
+        title="Adicionar comentário"
+      >
+        Comentar
+      </button>
+    </div>
+
+    <ul class="comments" *ngIf="post.comentarios.length > 0; else semComentarios">
+      <li class="comment" *ngFor="let c of post.comentarios; index as i">
+        {{ c }}
+      </li>
+    </ul>
+
+    <ng-template #semComentarios>
+      <p class="muted">Ainda não há comentários.</p>
+    </ng-template>
+  </article>
+</section>
